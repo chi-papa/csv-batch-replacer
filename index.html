@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV Batch Replacer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="favicon.svg" alt="" class="brand-logo" width="24" height="24">
+      <div class="brand-text">
+        <h1 class="app-title">CSV BATCH REPLACER</h1>
+        <span class="app-sub">CP932 / HTMLプレビュー・差分 / ローカル完結</span>
+      </div>
+    </div>
+    <div class="header-actions" id="slot-header-actions"></div>
+  </header>
+
+  <section class="file-bar" id="slot-file-bar"></section>
+
+  <main class="workspace" id="workspace">
+    <aside class="pane pane-left" id="slot-selector"></aside>
+    <div class="splitter splitter-v" id="splitter-v" title="ドラッグで幅を調整（ダブルクリックで初期化）"></div>
+    <div class="pane-right-stack" id="right-stack">
+      <section class="pane pane-top" id="slot-replace"></section>
+      <div class="splitter splitter-h" id="splitter-h" title="ドラッグで高さを調整（ダブルクリックで初期化）"></div>
+      <section class="pane pane-bottom" id="slot-preview"></section>
+    </div>
+  </main>
+
+  <footer class="status-bar" id="status-bar">
+    <div class="status-keys">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 商品移動</span>
+      <span><kbd>Space</kbd> 選択切替</span>
+      <span><kbd>[</kbd><kbd>]</kbd> 変更商品へ移動</span>
+      <span><kbd>Shift</kbd>+クリック 範囲選択</span>
+      <span><kbd>Ctrl</kbd>+<kbd>K</kbd> 検索</span>
+      <span><kbd>Ctrl</kbd>+<kbd>E</kbd> CSV出力</span>
+    </div>
+    <div class="status-right" id="status-info">ローカル処理モード（外部送信なし）</div>
+  </footer>
+
+  <div id="slot-modals"></div>
+  <div class="drop-overlay" id="drop-overlay" hidden>
+    <div class="drop-overlay-box">CSVファイルをドロップして読み込み（複数ファイル対応）</div>
+  </div>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/plugins/byte-checker.js"></script>
+  <script defer src="js/plugins/csv-loader.js"></script>
+  <script defer src="js/plugins/item-selector.js"></script>
+  <script defer src="js/plugins/replace-engine.js"></script>
+  <script defer src="js/plugins/preview-diff.js"></script>
+  <script defer src="js/plugins/csv-exporter.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
